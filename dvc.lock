@@ -1,0 +1,28 @@
+schema: '2.0'
+stages:
+  generer:
+    cmd: python -m src.generer
+    deps:
+    - path: src/commun.py
+      hash: md5
+      md5: 1ce11cded42545e06b72d8f249d010e8
+      size: 882
+    - path: src/generer.py
+      hash: md5
+      md5: 6a468c7dbe425ae8c212436613d544f8
+      size: 2674
+    params:
+      params.yaml:
+        donnees.date_debut: '2024-01-01'
+        donnees.n_compteurs: 1200
+        donnees.n_mois: 24
+        graine: 42
+    outs:
+    - path: artefacts/generer.json
+      hash: md5
+      md5: 53c4c8910f0aace5296166666153d29b
+      size: 92
+    - path: data/brut/releves.csv
+      hash: md5
+      md5: dc17f1d7f9d7df2b6808e9d81b428734
+      size: 1284367

@@ -1,11 +1,13 @@
+graine: 42
+
 donnees:
-n_compteurs: 1200
-n_mois: 24
-date_debut: “2024-01-01”
+  n_compteurs: 1200
+  n_mois: 24
+  date_debut: "2024-01-01"
 
 qualite:
-consommation_min: 0
-consommation_max: 100
-tolerance_nuls: 0.03
-tolerance_hors_bornes: 0.01
-tolerance_doublons: 0
+  consommation_min: 0
+  consommation_max: 100
+  tolerance_nuls: 0.03
+  tolerance_hors_bornes: 0.01
+  tolerance_doublons: 0

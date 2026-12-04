@@ -1,0 +1,14 @@
+stages:
+  generer:
+    cmd: python -m src.generer
+    deps:
+    - src/commun.py
+    - src/generer.py
+    params:
+    - donnees.date_debut
+    - donnees.n_compteurs
+    - donnees.n_mois
+    - graine
+    outs:
+    - artefacts/generer.json
+    - data/brut/releves.csv
