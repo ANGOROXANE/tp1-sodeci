@@ -26,3 +26,35 @@ stages:
       hash: md5
       md5: dc17f1d7f9d7df2b6808e9d81b428734
       size: 1284367
+  nettoyer:
+    cmd: python -m src.nettoyer
+    deps:
+    - path: data/brut/releves.csv
+      hash: md5
+      md5: dc17f1d7f9d7df2b6808e9d81b428734
+      size: 1284367
+    - path: src/commun.py
+      hash: md5
+      md5: 1ce11cded42545e06b72d8f249d010e8
+      size: 882
+    - path: src/nettoyer.py
+      hash: md5
+      md5: 6faa2f8e9375821233b04867a8b70b95
+      size: 3697
+    params:
+      params.yaml:
+        qualite.consommation_max: 120
+        qualite.consommation_min: 0
+    outs:
+    - path: artefacts/quarantaine.json
+      hash: md5
+      md5: cf4a369a99088329d51a24a18e7c1f63
+      size: 373
+    - path: data/propre/releves_propres.csv
+      hash: md5
+      md5: 46a5a2c6990e0608a9d962cb7b02a687
+      size: 1249762
+    - path: data/quarantaine/releves_quarantaine.csv
+      hash: md5
+      md5: ffbbfd0f44e2d524782c14fd7257ac26
+      size: 54436

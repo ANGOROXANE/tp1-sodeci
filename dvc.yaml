@@ -12,3 +12,16 @@ stages:
     outs:
     - artefacts/generer.json
     - data/brut/releves.csv
+  nettoyer:
+    cmd: python -m src.nettoyer
+    deps:
+    - data/brut/releves.csv
+    - src/commun.py
+    - src/nettoyer.py
+    params:
+    - qualite.consommation_max
+    - qualite.consommation_min
+    outs:
+    - artefacts/quarantaine.json
+    - data/propre/releves_propres.csv
+    - data/quarantaine/releves_quarantaine.csv

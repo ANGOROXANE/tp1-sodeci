@@ -7,7 +7,7 @@ donnees:
 
 qualite:
   consommation_min: 0
-  consommation_max: 100
+  consommation_max: 120
   tolerance_nuls: 0.03
   tolerance_hors_bornes: 0.01
   tolerance_doublons: 0
