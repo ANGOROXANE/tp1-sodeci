@@ -29,6 +29,10 @@ stages:
   nettoyer:
     cmd: python -m src.nettoyer
     deps:
+    - path: artefacts/validation.json
+      hash: md5
+      md5: eb5b33dc16201b324bf08a0bb8eccae6
+      size: 332
     - path: data/brut/releves.csv
       hash: md5
       md5: dc17f1d7f9d7df2b6808e9d81b428734
@@ -71,8 +75,8 @@ stages:
       size: 882
     - path: src/features.py
       hash: md5
-      md5: 9c4c215773e8af2d9541b008778bad36
-      size: 3092
+      md5: 9561d5e6d4bbd46698acacefc54ccacf
+      size: 2709
     outs:
     - path: artefacts/features.json
       hash: md5
@@ -86,3 +90,31 @@ stages:
       hash: md5
       md5: 72e825eb31216f423329dcd7c0eec3c4
       size: 64407
+  valider:
+    cmd: python -m src.valider
+    deps:
+    - path: data/brut/releves.csv
+      hash: md5
+      md5: dc17f1d7f9d7df2b6808e9d81b428734
+      size: 1284367
+    - path: src/commun.py
+      hash: md5
+      md5: 1ce11cded42545e06b72d8f249d010e8
+      size: 882
+    - path: src/valider.py
+      hash: md5
+      md5: 385540d04a4ff60f947091311bde87e2
+      size: 6222
+    params:
+      params.yaml:
+        qualite:
+          consommation_min: 0
+          consommation_max: 120
+          tolerance_nuls: 0.03
+          tolerance_hors_bornes: 0.01
+          tolerance_doublons: 0
+    outs:
+    - path: artefacts/validation.json
+      hash: md5
+      md5: eb5b33dc16201b324bf08a0bb8eccae6
+      size: 332

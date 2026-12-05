@@ -15,6 +15,7 @@ stages:
   nettoyer:
     cmd: python -m src.nettoyer
     deps:
+    - artefacts/validation.json
     - data/brut/releves.csv
     - src/commun.py
     - src/nettoyer.py
@@ -35,3 +36,13 @@ stages:
     - artefacts/features.json
     - data/features/releves_features.csv
     - data/features/releves_non_scorables.csv
+  valider:
+    cmd: python -m src.valider
+    deps:
+    - data/brut/releves.csv
+    - src/commun.py
+    - src/valider.py
+    params:
+    - qualite
+    outs:
+    - artefacts/validation.json
