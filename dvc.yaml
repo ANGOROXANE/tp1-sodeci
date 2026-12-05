@@ -46,3 +46,17 @@ stages:
     - qualite
     outs:
     - artefacts/validation.json
+
+  entrainer:
+    cmd: python -m src.entrainer
+    deps:
+    - data/features/releves_features.csv
+    - src/commun.py
+    - src/entrainer.py
+    params:
+    - graine
+    - donnees.date_debut
+    - modele
+    outs:
+    - artefacts/modele.json
+    - modeles/modele.joblib

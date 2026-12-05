@@ -5,12 +5,12 @@ stages:
     deps:
     - path: src/commun.py
       hash: md5
-      md5: 1ce11cded42545e06b72d8f249d010e8
-      size: 882
+      md5: 56ddff3cf227c02e2d0f36af6c8ee588
+      size: 911
     - path: src/generer.py
       hash: md5
-      md5: 6a468c7dbe425ae8c212436613d544f8
-      size: 2674
+      md5: e7d53e48d0760abb85265c9f9694992e
+      size: 2748
     params:
       params.yaml:
         donnees.date_debut: '2024-01-01'
@@ -31,16 +31,16 @@ stages:
     deps:
     - path: artefacts/validation.json
       hash: md5
-      md5: eb5b33dc16201b324bf08a0bb8eccae6
-      size: 332
+      md5: afd9196f27fa63c795865a93cdd29f74
+      size: 314
     - path: data/brut/releves.csv
       hash: md5
       md5: dc17f1d7f9d7df2b6808e9d81b428734
       size: 1284367
     - path: src/commun.py
       hash: md5
-      md5: 1ce11cded42545e06b72d8f249d010e8
-      size: 882
+      md5: 56ddff3cf227c02e2d0f36af6c8ee588
+      size: 911
     - path: src/nettoyer.py
       hash: md5
       md5: 6faa2f8e9375821233b04867a8b70b95
@@ -71,8 +71,8 @@ stages:
       size: 1249762
     - path: src/commun.py
       hash: md5
-      md5: 1ce11cded42545e06b72d8f249d010e8
-      size: 882
+      md5: 56ddff3cf227c02e2d0f36af6c8ee588
+      size: 911
     - path: src/features.py
       hash: md5
       md5: 9561d5e6d4bbd46698acacefc54ccacf
@@ -99,8 +99,8 @@ stages:
       size: 1284367
     - path: src/commun.py
       hash: md5
-      md5: 1ce11cded42545e06b72d8f249d010e8
-      size: 882
+      md5: 56ddff3cf227c02e2d0f36af6c8ee588
+      size: 911
     - path: src/valider.py
       hash: md5
       md5: 385540d04a4ff60f947091311bde87e2
@@ -116,5 +116,38 @@ stages:
     outs:
     - path: artefacts/validation.json
       hash: md5
-      md5: eb5b33dc16201b324bf08a0bb8eccae6
-      size: 332
+      md5: afd9196f27fa63c795865a93cdd29f74
+      size: 314
+  entrainer:
+    cmd: python -m src.entrainer
+    deps:
+    - path: data/features/releves_features.csv
+      hash: md5
+      md5: fc07cddea67eec5859ecd935468246ac
+      size: 2456369
+    - path: src/commun.py
+      hash: md5
+      md5: 56ddff3cf227c02e2d0f36af6c8ee588
+      size: 911
+    - path: src/entrainer.py
+      hash: md5
+      md5: 957b7ba3f2ede615a844c48cc4be17cc
+      size: 4647
+    params:
+      params.yaml:
+        donnees.date_debut: '2024-01-01'
+        graine: 42
+        modele:
+          mois_entrainement: 18
+          seuil_auc: 0.9
+          seuil_decision: 0.5
+          facteur_regle_naive: 2.0
+    outs:
+    - path: artefacts/modele.json
+      hash: md5
+      md5: 8f9a0cf155fa68b85acab0fa11ed88fe
+      size: 729
+    - path: modeles/modele.joblib
+      hash: md5
+      md5: 152bdcddff3f06fa41989313b812550a
+      size: 1231

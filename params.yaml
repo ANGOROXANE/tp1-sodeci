@@ -11,3 +11,9 @@ qualite:
   tolerance_nuls: 0.03
   tolerance_hors_bornes: 0.01
   tolerance_doublons: 0
+
+modele:
+  mois_entrainement: 18
+  seuil_auc: 0.90
+  seuil_decision: 0.5
+  facteur_regle_naive: 2.0
