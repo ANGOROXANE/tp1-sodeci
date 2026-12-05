@@ -58,3 +58,31 @@ stages:
       hash: md5
       md5: ffbbfd0f44e2d524782c14fd7257ac26
       size: 54436
+  features:
+    cmd: python -m src.features
+    deps:
+    - path: data/propre/releves_propres.csv
+      hash: md5
+      md5: 46a5a2c6990e0608a9d962cb7b02a687
+      size: 1249762
+    - path: src/commun.py
+      hash: md5
+      md5: 1ce11cded42545e06b72d8f249d010e8
+      size: 882
+    - path: src/features.py
+      hash: md5
+      md5: 9c4c215773e8af2d9541b008778bad36
+      size: 3092
+    outs:
+    - path: artefacts/features.json
+      hash: md5
+      md5: 0984ee9c3fcd0adc9346f2c37f6fcda1
+      size: 161
+    - path: data/features/releves_features.csv
+      hash: md5
+      md5: fc07cddea67eec5859ecd935468246ac
+      size: 2456369
+    - path: data/features/releves_non_scorables.csv
+      hash: md5
+      md5: 72e825eb31216f423329dcd7c0eec3c4
+      size: 64407
