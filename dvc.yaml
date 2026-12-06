@@ -60,3 +60,14 @@ stages:
     outs:
     - artefacts/modele.json
     - modeles/modele.joblib
+
+  surveiller:
+    cmd: python -m src.surveiller
+    deps:
+    - artefacts/quarantaine.json
+    - src/commun.py
+    - src/surveiller.py
+    params:
+    - surveillance
+    outs:
+    - artefacts/surveillance.json

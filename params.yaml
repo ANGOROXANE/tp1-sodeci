@@ -17,3 +17,7 @@ modele:
   seuil_auc: 0.90
   seuil_decision: 0.5
   facteur_regle_naive: 2.0
+
+surveillance:
+  seuil_alerte_quarantaine: 0.04
+

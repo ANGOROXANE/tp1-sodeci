@@ -151,3 +151,27 @@ stages:
       hash: md5
       md5: 152bdcddff3f06fa41989313b812550a
       size: 1231
+  surveiller:
+    cmd: python -m src.surveiller
+    deps:
+    - path: artefacts/quarantaine.json
+      hash: md5
+      md5: cf4a369a99088329d51a24a18e7c1f63
+      size: 373
+    - path: src/commun.py
+      hash: md5
+      md5: 56ddff3cf227c02e2d0f36af6c8ee588
+      size: 911
+    - path: src/surveiller.py
+      hash: md5
+      md5: 612ec29319cc3d24e1ec97937abf3b01
+      size: 1909
+    params:
+      params.yaml:
+        surveillance:
+          seuil_alerte_quarantaine: 0.04
+    outs:
+    - path: artefacts/surveillance.json
+      hash: md5
+      md5: 43fb9974d8f4c192d9d36e9d19a8f412
+      size: 327
