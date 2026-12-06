@@ -71,3 +71,24 @@ stages:
     - surveillance
     outs:
     - artefacts/surveillance.json
+
+  lignage:
+    cmd: python -m src.lignage
+    always_changed: true
+    deps:
+    - data/brut/releves.csv
+    - data/propre/releves_propres.csv
+    - modeles/modele.joblib
+    - artefacts/validation.json
+    - artefacts/quarantaine.json
+    - artefacts/modele.json
+    - artefacts/surveillance.json
+    - src/commun.py
+    - src/lignage.py
+    params:
+    - graine
+    - modele
+    - surveillance
+    - qualite
+    outs:
+    - artefacts/lignage.json
